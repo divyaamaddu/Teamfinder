@@ -4,6 +4,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Hackathons from "./pages/Hackathons.jsx";
+import HackathonDetail from "./pages/HackathonDetail.jsx";
 
 export default function App() {
   return (
@@ -19,6 +20,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Hackathons />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/hackathons/:id"
+            element={
+              <ProtectedRoute>
+                <HackathonDetail />
               </ProtectedRoute>
             }
           />
