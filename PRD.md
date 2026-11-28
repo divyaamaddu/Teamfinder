@@ -13,10 +13,10 @@ The teammate finder apps that already exist just show a list of profiles. The st
 A student picks a hackathon and says "I'm looking for a team". They can then see who else is looking for a team in the same hackathon. Later the app will read their resumes and show who would be the best match, with proof from the resume.
 
 ## How it works (the flow)
-1. Student registers and logs in.
-2. Student uploads a resume (not built yet).
-3. Student picks a hackathon and clicks "looking for a team".
-4. Student sees the other students who are also looking.
+1. Student registers and logs in. (done)
+2. Student sees the list of hackathons and opens one. (done)
+3. Student clicks "I'm looking for a team" and sees the other students who are also looking. (done)
+4. Student uploads a resume (not built yet).
 5. The app reads the resumes and ranks the people (not built yet).
 6. Student sends a team request and the other person accepts or rejects (not built yet).
 
@@ -36,8 +36,11 @@ A student picks a hackathon and says "I'm looking for a team". They can then see
 | Mark and remove "looking for a team" | Done |
 | Seekers list for a hackathon | Done |
 | Register and login with password hashing and JWT | Done |
-| React frontend | Next |
-| Resume reading using LLM | Later |
+| React app: login, register and protected pages | Done |
+| Hackathon list page and hackathon detail page | Done |
+| Join and leave button with the seekers list | Done |
+| Saving parsed resumes in MongoDB | Next |
+| Resume reading using an LLM | Next |
 | Ranked matches | Later |
 | Team requests | Later |
 

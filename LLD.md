@@ -17,13 +17,34 @@ server/
     db/             schema.sql, seed.sql, setup.js
 ```
 
+## Client folder structure
+```
+client/
+  .env.example
+  src/
+    main.jsx        starts React and adds the router and the auth provider
+    App.jsx         the navbar and the list of routes
+    index.css       basic styles
+    api/            client.js (one request function), auth.js, hackathons.js
+    context/        AuthContext.js, useAuth.js, AuthProvider.jsx
+    components/     Navbar, ProtectedRoute, HackathonCard, SeekerList
+    pages/          Login, Register, Hackathons, HackathonDetail
+```
+
 ## Environment variables
+
+Server
 | Name | Use | Example |
 |---|---|---|
 | PORT | port the server runs on | 5000 |
 | DATABASE_URL | PostgreSQL connection string | postgresql://user:password@host/dbname?sslmode=require |
 | JWT_SECRET | secret used to sign and check tokens | a long random string |
 | JWT_EXPIRES_IN | how long a token lasts (optional, default 1d) | 1d |
+
+Client
+| Name | Use | Example |
+|---|---|---|
+| VITE_API_URL | address of the backend API | http://localhost:5000/api/v1 |
 
 ## Database tables (PostgreSQL)
 
@@ -73,6 +94,23 @@ All routes start with /api/v1
 
 All the routes in this table are built and tested.
 
+## Frontend routes
+| Path | Page | Login needed |
+|---|---|---|
+| / | redirects to /hackathons | |
+| /login | Login | No |
+| /register | Register | No |
+| /hackathons | list of hackathons | Yes |
+| /hackathons/:id | hackathon details, seekers list and the join or leave button | Yes |
+| anything else | "Page not found" | |
+
+## How the hackathon detail page works
+- It reads the id from the url with useParams.
+- It loads the hackathon and the seekers at the same time with Promise.all.
+- "Am I looking for a team" is worked out by checking if my id is in the seekers list.
+- The button calls POST or DELETE on /interest, and then loads the data again.
+- It shows a loading message, an error message with a back link, and the button is disabled while a request is running.
+
 ## Validation rules (zod)
 | Field | Rule |
 |---|---|
@@ -96,7 +134,7 @@ All the routes in this table are built and tested.
 ```json
 { "error": { "message": "Hackathon not found", "status": 404 } }
 ```
-Errors are thrown as an AppError with a status code. One error handler at the end sends the reply. For a 500 error, the real details are only printed in the terminal and the client gets a general message.
+Errors are thrown as an AppError with a status code. One error handler at the end sends the reply. For a 500 error, the real details are only printed in the terminal and the client gets a general message. The frontend turns this format into a normal Error and shows the message on the screen.
 
 ## Middleware
 | Name | What it does |
