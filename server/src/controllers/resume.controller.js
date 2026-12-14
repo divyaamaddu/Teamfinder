@@ -17,3 +17,7 @@ export async function remove(req, res) {
   await service.deleteResume(req.user.id);
   res.status(204).send();
 }
+
+export async function parse(req, res) {
+  res.status(200).json(await service.parseResume(req.user.id));
+}

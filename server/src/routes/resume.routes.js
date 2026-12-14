@@ -16,4 +16,6 @@ router.get("/", controller.get);
 router.patch("/", validate(updateResumeSchema), controller.update);
 router.delete("/", controller.remove);
 
+router.post("/parse", controller.parse);
+
 export default router;
