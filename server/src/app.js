@@ -5,6 +5,7 @@ import notFound from "./middleware/notFound.js";
 import errorHandler from "./middleware/errorHandler.js";
 import authRoutes from "./routes/auth.routes.js";
 import hackathonRoutes from "./routes/hackathons.routes.js";
+import resumeRoutes from "./routes/resume.routes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/api/v1/health", (req, res) => {
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/hackathons", hackathonRoutes);
+app.use("/api/v1/resume", resumeRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
